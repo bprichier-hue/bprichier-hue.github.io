@@ -359,9 +359,10 @@
     var roles = Array.isArray(d.experience) ? d.experience : [];
     if (!roles.length) return null;
 
-    var cards = roles.map(function (r) {
+    var cards = roles.map(function (r, index) {
       var k = r.kpis || {};
-      var isCur = !!r.is_current;
+      // Experience is newest first, even when current roles overlap.
+      var isCur = index === 0 && r.is_current;
       var head =
         '<div class="item-head">' +
           favicon(r.company_domain, r.company_initial, r.company, r.logo) +
