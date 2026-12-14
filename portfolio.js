@@ -385,7 +385,7 @@
       var groups = (Array.isArray(r.groups) ? r.groups : []).map(function (g) {
         var kind = (g.kind === 'lead') ? 'lead' : 'ic';
         var gIcon = (kind === 'lead') ? 'groups' : 'person';
-        var gTitle = (kind === 'lead') ? 'Leadership Contributions' : 'Individual Contributions';
+        var gTitle = (kind === 'lead') ? 'Work I led' : 'My work';
         var contribs = (Array.isArray(g.contributions) ? g.contributions : []).map(function (c) {
           return renderContribution(c, kind);
         }).join('');
@@ -712,8 +712,7 @@
     var meta = d.meta || {};
     var company = (meta.target_company == null) ? '' : String(meta.target_company).trim();
     var companyClause = company ? ' · For ' + esc(company) : '';
-    mount.innerHTML = 'Generated with <a href="https://github.com/oneconsciousness/job-hunt-with-hope" target="_blank" rel="noopener">Hope</a> · ' +
-      esc(meta.generation_date) + companyClause;
+    mount.innerHTML = esc(meta.name) + ' · Updated ' + esc(meta.generation_date) + companyClause;
   }
 
   // renderResumeExperienceEntry — one <article class="resume-entry"> for the
@@ -746,11 +745,11 @@
   }
 
   // renderResumeContributionBullet — one ATS-clean <li> for the top5/complete
-  // modes: "action — impact" (em dash only when impact exists), figures bold
+  // modes: action and impact sentences, figures bold
   // via boldMetrics on the already-escaped, combined string. No colors, no
   // skill chips, no tags.
   function renderResumeContributionBullet(c) {
-    var text = esc(c.action) + (c.impact ? ' — ' + esc(c.impact) : '');
+    var text = esc(c.action) + (c.impact ? ' ' + esc(c.impact) : '');
     return '<li>' + boldMetrics(text) + '</li>';
   }
 
@@ -1619,6 +1618,7 @@
     function buildFeatureCard(e) {
       var type = String(e.type || 'experience').toLowerCase();
       var sub = [e.org, e.metric].filter(Boolean).map(String).join(' · ');
+      var logo = e.logo || (e.domain ? 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(e.domain) + '&sz=64' : '');
       var a = document.createElement('a');
       a.className = 'feature-card feature-' + type;
       a.href = '#' + String(e.anchor || ('tl-' + e.id));
@@ -1626,8 +1626,8 @@
       a.setAttribute('data-pane', String(e.pane || 'experience'));
       a.style.setProperty('--accent', FT_COLOR[type] || 'var(--accent-slate)');
       a.innerHTML = '<span class="feature-chip">'
-        + (e.domain ? '<img src="https://www.google.com/s2/favicons?domain=' + esc(String(e.domain)) + '&sz=64" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'\'">' : '')
-        + '<span class="material-symbols-rounded"' + (e.domain ? ' style="display:none"' : '') + '>' + (FT_ICON[type] || 'work') + '</span></span>'
+        + (logo ? '<img src="' + esc(logo) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'\'">' : '')
+        + '<span class="material-symbols-rounded"' + (logo ? ' style="display:none"' : '') + '>' + (FT_ICON[type] || 'work') + '</span></span>'
         + '<span class="feature-body"><span class="feature-kicker">' + esc(FT_LABEL[type] || type) + '</span>'
         + '<span class="feature-title">' + esc(e.label || '') + '</span>'
         + (sub ? '<span class="feature-sub">' + esc(sub) + '</span>' : '') + '</span>'

@@ -563,6 +563,8 @@ h1.name { margin: 0 0 2px; font-size: 22px; font-weight: 700; letter-spacing: -0
 .item-card.is-current .accent-bar { background: linear-gradient(180deg, var(--accent-orange), var(--accent-orange) 60%, transparent); box-shadow: 0 0 12px rgba(217,119,6,0.30); }
 .item-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 19px; cursor: pointer; user-select: none; }
 .org-logo { flex-shrink: 0; width: 44px; height: 44px; border-radius: var(--radius-button); background: var(--surface-2); border: 1px solid var(--border-default); padding: 4px; object-fit: contain; }
+.org-logo[src="kaiser-permanente.png"] { width: clamp(80px, 22vw, 120px); background: white; }
+.feature-chip:has(img[src="kaiser-mark.png"]) { background: white; }
 .org-fallback { flex-shrink: 0; width: 44px; height: 44px; border-radius: var(--radius-button); background: #E8DDD0; border: 1px solid #D4C5B3; display: flex; align-items: center; justify-content: center; font-family: 'Century Gothic', 'Futura', 'Avenir Next', sans-serif; font-weight: 800; font-size: 19px; color: #1A1612; letter-spacing: 0.08em; line-height: 1; }
 .item-info { flex: 1; min-width: 0; }
 .item-info .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
