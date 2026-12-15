@@ -3,13 +3,13 @@ window.HOPE_DATA = {
   schema_version: 2,
   meta: {
     name: "Brian Richier",
-    headline: "Program Manager, Product & Business Operations",
-    og_description: "Brian Richier helped cut service launch times from 12–14 weeks to six. His portfolio includes work in technology, healthcare, and film production.",
-    summary_short: "Brian Richier helped cut service launch times from 12–14 weeks to six. His portfolio includes work in technology, healthcare, and film production.",
+    headline: "AI Product Manager & Operations Leader",
+    og_description: "Brian Richier builds AI products and leads operations. He helped 10 of 12 customers move an AI tool from pilot to regular use.",
+    summary_short: "Brian Richier builds AI products and leads operations. He helped 10 of 12 customers move an AI tool from pilot to regular use.",
     site_url: "https://bprichier-hue.github.io/",
     share_url: "https://bprichier-hue.github.io/",
     target_company: null,
-    generation_date: "2026-12-14",
+    generation_date: "2026-12-15",
     confidence: {
       experience: { pct: 95, band: "high" },
       skills: { pct: 90, band: "high" },
@@ -21,7 +21,7 @@ window.HOPE_DATA = {
     photo: "brian-richier.png",
     location: "Los Angeles Metropolitan Area",
     email: "bprichier@gmail.com",
-    summary: "I manage product launches and software rollouts. On a four-person team, I helped cut the time to launch a consulting service from 12–14 weeks to six.\n\nI’ve spent more than 10 years in operations. Before moving into tech, I redesigned customer onboarding in healthcare and spent four years running wardrobe on film and TV sets.",
+    summary: "I manage AI products from pilot to rollout. A research assistant I built saves sales and technical teams an estimated 5–10 hours per person each week.\n\nI’ve spent more than 10 years in operations across technology, healthcare, and entertainment. On a four-person team, I helped cut the time to launch a consulting service from 12–14 weeks to six.",
     links: [{ kind: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/brian-richier", resume: true }],
     stats: { skills: 18, roles: 6, contributions: 17 }
   },
@@ -425,7 +425,7 @@ window.HOPE_DATA = {
       phone: "+1 (951) 807-6466",
       links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/brian-richier" }]
     },
-    summary: "Program manager with 10+ years in operations across technology, healthcare, and entertainment. Led software rollouts for 84 organizations and helped cut the time to launch a consulting service from 12–14 weeks to six.",
+    summary: "AI product manager and operations leader with 10+ years in operations across technology, healthcare, and entertainment. Helped 10 of 12 customers move an AI tool from pilot to regular use and led software rollouts for 84 organizations.",
     experience: [
       {
         role_title: "Business Program Manager, Frontier AI Transformation",
